@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy-AI | Pieplone One-Way Privacy Pipeline</title>
+    <meta name="description"
+        content="Process images with AI while keeping your data private. Smart encryption protects only sensitive regions with a single API call.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🔐</div>
+                <h1>Privacy-AI <span class="version">v2</span></h1>
+            </div>
+            <p class="tagline">Pieplone one-way pipeline • Strategic encryption • Maximum privacy</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section id="upload-section" class="section upload-section">
+                <div class="upload-zone" id="drop-zone">
+                    <div class="upload-icon">📁</div>
+                    <h2>Drop your image here</h2>
+                    <p>or click to browse</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="privacy-badges">
+                        <div class="privacy-badge">
+                            <span class="badge-icon">🔒</span>
+                            <span>Client-Side Processing</span>
+                        </div>
+                        <div class="privacy-badge">
+                            <span class="badge-icon">⚡</span>
+                            <span>Single API Call</span>
+                        </div>
+                        <div class="privacy-badge">
+                            <span class="badge-icon">🎯</span>
+                            <span>Smart Detection</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Section (shown after upload) -->
+            <section id="preview-section" class="section preview-section hidden">
+                <div class="preview-grid">
+                    <!-- Original Image -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>📷 Original</h3>
+                            <span class="privacy-label">🔒 Never leaves browser</span>
+                        </div>
+                        <div class="image-container">
+                            <img id="original-preview" alt="Original image">
+                        </div>
+                    </div>
+
+                    <!-- Protected Preview -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>🛡️ Protected Preview</h3>
+                            <span class="info-label" id="protection-info">Highlighting sensitive areas...</span>
+                        </div>
+                        <div class="image-container">
+                            <img id="protected-preview" alt="Protected preview">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pieplone Pipeline Indicator -->
+                <div class="pipeline-indicator" id="pipeline-indicator">
+                    <div class="pipeline-step" data-step="upload">📤 Upload</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step" data-step="protect">🔐 Protect</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step" data-step="llm">🤖 LLM</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step" data-step="reconstruct">🔓 Reconstruct</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step" data-step="result">✨ Result</div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-panel">
+                    <div class="controls-row">
+                        <div class="control-group">
+                            <label for="pieplone-strategy">🧬 Pieplone Strategy</label>
+                            <select id="pieplone-strategy">
+                                <option value="smart">🧠 Smart Protection</option>
+                                <option value="grid">🔲 Grid Shuffle</option>
+                                <option value="channel">🎨 Channel Swap</option>
+                                <option value="noise">📡 Noise Mask</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="encryption-mode">🔐 Encryption Mode</label>
+                            <select id="encryption-mode">
+                                <option value="xor">XOR Encryption (Reversible)</option>
+                                <option value="shuffle">Pixel Shuffle (Reversible)</option>
+                                <option value="kanon">K-Anonymity (Non-reversible)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="process-mode">🎯 Detection Mode</label>
+                            <select id="process-mode">
+                                <option value="smart">Smart (Faces only)</option>
+                                <option value="full">Full Image</option>
+                                <option value="none">None (Testing)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="adapter-select">🤖 AI Model</label>
+                            <select id="adapter-select">
+                                <option value="mock">Mock (Testing)</option>
+                                <option value="gemini">Google Gemini</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control-group full-width">
+                        <label for="prompt-input">✏️ Transformation Prompt</label>
+                        <input type="text" id="prompt-input"
+                            placeholder="e.g., add sunglasses, transform to watercolor...">
+                    </div>
+                    <div class="button-row">
+                        <button id="process-btn" class="btn btn-primary" disabled>
+                            <span class="btn-icon">⚡</span>
+                            Process Image
+                        </button>
+                        <button id="reset-btn" class="btn btn-secondary">
+                            <span class="btn-icon">↺</span>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Panel -->
+                <div id="stats-panel" class="stats-panel hidden"></div>
+            </section>
+
+            <!-- Progress -->
+            <div id="progress-container" class="progress-container hidden">
+                <div id="status-text" class="status-text">Ready</div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <section id="results-section" class="section result-section hidden">
+                <div class="panel result-panel">
+                    <div class="panel-header">
+                        <h3>✨ Generated Result</h3>
+                        <button id="download-btn" class="btn btn-small">
+                            <span>⬇️</span> Download
+                        </button>
+                    </div>
+                    <div class="image-container">
+                        <img id="result-image" alt="Processed result">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🔐 <strong>Privacy-AI v2</strong> — Smart visual encryption • Your images never leave your browser</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <!-- TensorFlow.js must load first -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <!-- BlazeFace face detection model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface"></script>
+    <script src="face-detector.js"></script>
+    <script src="visual-crypto.js"></script>
+    <script src="splitter.js"></script>
+    <script src="reconstructor.js"></script>
+    <script src="pieplone.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
